@@ -3,6 +3,8 @@
 Compare a pipe-delimited fastener schedule with a synthetic price list on Windows.
 All processing runs locally. No credentials, cloud services or model downloads are needed.
 
+![PDF schedule and Excel results showing one match and five exceptions for price, pack size, dimensions, unknown SKU and invalid price](docs/preview.png)
+
 ## Run
 
 From this directory, install once with Python 3.13 and uv using

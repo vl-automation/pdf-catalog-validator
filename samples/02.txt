@@ -1,0 +1,7 @@
+SKU | Product | Size | Pcs/pack | USD/pack
+FX-105 | Flat washer | M8 | 200 | 6.80
+FX-102 | Hex bolt | M6x25 | 50 | 9.11
+FX-106 | Lock nut | M10 | 10 | 7.50
+FX-101 | Hex bolt | M6x25 | 50 | 8.40
+FX-199 | Hex nut | M6 | 100 | 4.20
+FX-103 | Cap screw | M8x30 | 25 | 12.O5

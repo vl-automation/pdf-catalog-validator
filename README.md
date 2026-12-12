@@ -3,6 +3,8 @@
 Compare a pipe-delimited fastener schedule with a synthetic price list on Windows.
 All processing runs locally. No credentials, cloud services or model downloads are needed.
 
+[Explore the interactive demo](https://vl-automation.github.io/pdf-catalog-validator/) — compare six PDF lines with catalog values and Excel results.
+
 ![PDF schedule and Excel results showing one match and five exceptions for price, pack size, dimensions, unknown SKU and invalid price](docs/preview.png)
 
 ## Run

@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
+<link rel="canonical" href="https://vl-automation.github.io/pdf-catalog-validator/">
 <meta name="description" content="Explore six real results from a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser with zero uploads.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://vl-automation.github.io/pdf-catalog-validator/">
 <meta property="og:title" content="PDF Catalog Validator · VL Automation">
 <meta property="og:description" content="Explore six real results from a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser with zero uploads.">
 <meta property="og:image" content="https://vl-automation.github.io/og-preview.png">
@@ -83,7 +85,12 @@ dl .ref,dl .ref:nth-child(odd){background:#dcf6ee;color:var(--green)}
 .file-box{border:1px dashed #b9cbd5;border-radius:10px;padding:12px 14px;background:#f8fbfc;min-width:0}
 .file-box>label{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
 .file-box small{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
-.file-box input[type=file]{width:100%;max-width:100%;font-size:12px}
+.file-pick{display:flex;align-items:center;gap:9px;flex-wrap:wrap;position:relative}
+.sr-file{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.file-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 14px;border-radius:8px;border:1px solid #96b2c2;background:white;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.file-btn:hover{border-color:var(--green);background:#eef9f6}
+.sr-file:focus-visible+.file-btn{outline:3px solid #126cdb;outline-offset:2px}
+.file-name{font-size:12px;font-family:var(--mono);color:var(--muted);overflow-wrap:anywhere;min-width:0}
 .map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #e1eaef}
 .map-grid.hidden{display:none}
 .map-field{min-width:0}
@@ -119,7 +126,7 @@ article{padding:14px 10px}.heading{gap:3px;flex-wrap:wrap}
 footer{flex-wrap:wrap}
 }
 @media(max-width:760px){
-nav{gap:6px}.nav-links{width:100%}.nav-links a{padding:4px 7px;font-size:12px}
+nav{gap:6px}.nav-links{width:100%}.nav-links a{padding:7px 10px;font-size:12px;min-height:36px;display:inline-flex;align-items:center}
 .intro{margin:20px 0;align-items:start;flex-direction:column;gap:16px}
 .stats{width:100%}.stats div{width:33%}
 #cards,.checker-grid{grid-template-columns:1fr}article{padding:15px 17px}
@@ -165,13 +172,13 @@ footer{padding:20px}.actions{flex-wrap:wrap;gap:12px;flex-shrink:1;width:100%}.c
 <div class="file-box">
 <label for="ordFile">1. Order CSV</label>
 <small>Auto-maps SKU, price, pack size, optional product &amp; size.</small>
-<input id="ordFile" type="file" accept=".csv,.tsv,.txt,text/csv">
+<div class="file-pick"><input id="ordFile" class="sr-file" type="file" accept=".csv,.tsv,.txt,text/csv" aria-label="Choose Order CSV"><label class="file-btn" for="ordFile">Choose CSV</label><span id="ordFileName" class="file-name">No file selected</span></div>
 <div id="ordMap" class="map-grid hidden"></div>
 </div>
 <div class="file-box">
 <label for="catFile">2. Catalog CSV</label>
 <small>Master SKU price list (SKU, price, pack size, optional product &amp; size).</small>
-<input id="catFile" type="file" accept=".csv,.tsv,.txt,text/csv">
+<div class="file-pick"><input id="catFile" class="sr-file" type="file" accept=".csv,.tsv,.txt,text/csv" aria-label="Choose Catalog CSV"><label class="file-btn" for="catFile">Choose CSV</label><span id="catFileName" class="file-name">No file selected</span></div>
 <div id="catMap" class="map-grid hidden"></div>
 </div>
 </div>
@@ -394,6 +401,8 @@ async function readLocalCsv(input, label) {
   catch (e) { throw e instanceof TypeError ? new Error(label + ': file is not valid UTF-8.') : e; }
 }
 $('ordFile').onchange = async () => {
+  const f = $('ordFile').files && $('ordFile').files[0];
+  $('ordFileName').textContent = f ? f.name : 'No file selected';
   try {
     pOrd = await readLocalCsv($('ordFile'), 'Order CSV');
     if (pOrd) { drawMap('ordMap', pOrd.headers, mapAuto(pOrd.headers)); setCMsg('', ''); }
@@ -401,6 +410,8 @@ $('ordFile').onchange = async () => {
   } catch (e) { pOrd = null; $('ordMap').classList.add('hidden'); setCMsg('err', e.message); }
 };
 $('catFile').onchange = async () => {
+  const f = $('catFile').files && $('catFile').files[0];
+  $('catFileName').textContent = f ? f.name : 'No file selected';
   try {
     pCat = await readLocalCsv($('catFile'), 'Catalog CSV');
     if (pCat) { drawMap('catMap', pCat.headers, mapAuto(pCat.headers)); setCMsg('', ''); }
@@ -505,6 +516,7 @@ $('cDlBtn').onclick = () => {
 };
 $('cResetBtn').onclick = () => {
   $('ordFile').value = ''; $('catFile').value = '';
+  $('ordFileName').textContent = 'No file selected'; $('catFileName').textContent = 'No file selected';
   $('ordMap').classList.add('hidden'); $('catMap').classList.add('hidden');
   pOrd = pCat = null; customResults = [];
   $('cBody').replaceChildren(); $('cWrap').classList.remove('show');

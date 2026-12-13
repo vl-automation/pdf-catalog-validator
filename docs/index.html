@@ -3,321 +3,516 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore six real results from a synthetic fastener order. Compare each PDF line with the catalog and the resulting Excel check.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<meta name="description" content="Explore six real results from a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser with zero uploads.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PDF Catalog Validator · VL Automation">
+<meta property="og:description" content="Explore six real results from a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser with zero uploads.">
+<meta property="og:image" content="https://vl-automation.github.io/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vl-automation.github.io/og-preview.png">
 <title>PDF Catalog Validator · VL Automation</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#132e43;--muted:#506779;--green:#006654;--line:#d6e0e6;--mono:Consolas,"Courier New",monospace}
 body{margin:0;background:#f3f6f8;color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif}
 main,nav{width:min(1160px,92%);margin:auto}
-nav,.brand,.repo,.intro,.stats,.section,footer,.actions,h3,.heading{display:flex;align-items:center;gap:12px}
-nav,.intro,.section,footer,.heading{justify-content:space-between}
+nav,.brand,.nav-links,.intro,.stats,.section,footer,.actions,h3,.heading,.checker-head,.checker-actions{display:flex;align-items:center;gap:12px}
+nav,.intro,.section,footer,.heading,.checker-head{justify-content:space-between}
 header{background:#fff;border-bottom:1px solid var(--line)}
-nav{height:68px;font-size:14px}
-.brand{font-size:17px;font-weight:700;letter-spacing:-.4px}
-.logo{width:33px;height:33px}
+nav{min-height:62px;padding:8px 0;font-size:13px;flex-wrap:wrap}
+.brand{font-size:16px;font-weight:700;letter-spacing:-.4px;text-decoration:none}
+.logo{width:30px;height:30px;flex-shrink:0}
+.nav-links{gap:4px;flex-wrap:wrap}
+.nav-links a{text-decoration:none;font-weight:600;padding:5px 9px;border-radius:7px;color:var(--muted)}
+.nav-links a:hover{background:#eef4f7;color:var(--ink)}
+.nav-links a[aria-current=page]{background:#e1f6f1;color:var(--green)}
 a{color:inherit;text-underline-offset:4px}
-.repo{font-weight:600;gap:6px;text-decoration:none}
-.repo:hover{text-decoration:underline}
-:focus-visible{outline:3px solid #126cdb;outline-offset:4px}
-.intro{margin:34px 0 28px}
+:focus-visible{outline:3px solid #126cdb;outline-offset:3px}
+.intro{margin:28px 0 24px}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(29px,3.6vw,43px);letter-spacing:-.045em;line-height:1.2}
+h1{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.045em;line-height:1.2}
 .intro p,footer p{margin-top:8px;color:var(--muted)}
 .stats{gap:0}
 .stats div{display:grid;min-width:92px;gap:4px;border-left:1px solid #c8d5de;padding-left:20px;color:var(--muted);font-size:13px}
 .stats b{color:var(--ink);font:700 28px/1 var(--mono)}
 .stats div:nth-child(2) b{color:var(--green)}
 .stats div:last-child b{color:#a34b10}
-h2{font-size:20px;letter-spacing:-.5px}
+h2{font-size:20px;letter-spacing:-.4px}
 .section{margin-bottom:13px}
 .section span,.tag{font-size:13px;color:var(--muted)}
 #picker{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-button{cursor:pointer;font:inherit;text-align:left;background:white;color:inherit;border:1px solid var(--line);border-radius:12px;padding:14px;position:relative;transition:box-shadow .15s,border-color .15s}
-button:hover{border-color:#7193a9}
-button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green);background:#f7fffc}
-button[aria-pressed=true]:after{content:"✓";position:absolute;right:12px;top:11px;color:white;background:var(--green);border-radius:50%;width:19px;height:19px;text-align:center;font:bold 13px/19px Arial}
-button b,code,dd{font-family:var(--mono)}
-button b{font-size:16px;display:block}
-button small{display:block;font-size:14px;color:var(--muted);margin:2px 0 12px}
-.badge{display:inline-block;font:700 13px/1.3 var(--mono);color:var(--fg);background:var(--tint);border-radius:5px;padding:5px 8px}
-#detail{margin-top:24px}
+#picker button{cursor:pointer;font:inherit;text-align:left;background:white;color:inherit;border:1px solid var(--line);border-radius:12px;padding:13px;position:relative;transition:box-shadow .15s,border-color .15s;min-width:0}
+#picker button:hover{border-color:#7193a9}
+#picker button[aria-pressed=true]{border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green);background:#f7fffc}
+#picker button[aria-pressed=true]:after{content:"✓";position:absolute;right:10px;top:10px;color:white;background:var(--green);border-radius:50%;width:19px;height:19px;text-align:center;font:bold 13px/19px Arial}
+#picker button b,code,dd{font-family:var(--mono)}
+#picker button b{font-size:15px;display:block}
+#picker button small{display:block;font-size:13px;color:var(--muted);margin:2px 0 10px}
+.badge{display:inline-block;font:700 12px/1.3 var(--mono);color:var(--fg);background:var(--tint);border-radius:5px;padding:4px 7px;max-width:100%;overflow-wrap:anywhere}
+#detail{margin-top:22px}
 #cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-article{position:relative;border:1px solid var(--line);background:white;border-radius:14px;padding:19px 20px 16px;min-width:0}
+article{position:relative;border:1px solid var(--line);background:white;border-radius:14px;padding:18px 20px 16px;min-width:0}
 article+article:before{content:"→";position:absolute;left:-25px;top:calc(50% - 14px);font:700 20px/28px Arial;text-align:center;background:#f3f6f8;border:1px solid var(--line);border-radius:50%;width:28px;height:28px}
 h3{font-size:17px;gap:9px}
 h3 svg{width:21px;height:21px;color:#315f7d;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
 .tag{font-family:var(--mono)}
-dl{margin:16px 0 0}
-dl div{display:flex;align-items:center;justify-content:space-between;padding:8px 9px;border-radius:5px;min-height:40px}
+dl{margin:14px 0 0}
+dl div{display:flex;align-items:center;justify-content:space-between;padding:8px 9px;border-radius:5px;min-height:38px}
 dl div:nth-child(odd){background:#f4f7f9}
 dt{font-size:14px;color:var(--muted)}
-dd{margin:0;font-size:16px;font-weight:600}
+dd{margin:0;font-size:15px;font-weight:600}
 dl .diff,dl .diff:nth-child(odd){background:var(--tint)}
 .diff dt,.diff dd{color:var(--fg);font-weight:700}
 dl .ref,dl .ref:nth-child(odd){background:#dcf6ee;color:var(--green)}
 .ref dt{color:inherit}
 .missing{padding:36px 8px 10px;max-width:32ch;color:var(--muted)}
 .missing b{display:block;color:var(--ink);font-size:20px;margin-bottom:8px}
-.result{border-top:4px solid var(--fg);padding-top:16px}
+.result{border-top:4px solid var(--fg);padding-top:15px}
 .result h3 svg{color:var(--green)}
-.reason{margin-top:15px;display:flex;align-items:baseline;gap:14px;min-height:48px}
+.reason{margin-top:14px;display:flex;align-items:baseline;gap:14px;min-height:44px}
 .reason p{font-size:15px}
+.checker{margin:24px 0 18px;background:white;border:1px solid var(--line);border-radius:14px;padding:18px 22px 20px}
+.checker-head{flex-wrap:wrap;margin-bottom:12px}
+.mode-pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:#e1f6f1;color:var(--green)}
+.mode-pill.custom{background:#e4edff;color:#1b4f9c}
+.checker-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px}
+.file-box{border:1px dashed #b9cbd5;border-radius:10px;padding:12px 14px;background:#f8fbfc;min-width:0}
+.file-box>label{display:block;font-weight:700;font-size:13px;margin-bottom:4px}
+.file-box small{display:block;font-size:12px;color:var(--muted);margin-bottom:8px}
+.file-box input[type=file]{width:100%;max-width:100%;font-size:12px}
+.map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #e1eaef}
+.map-grid.hidden{display:none}
+.map-field{min-width:0}
+.map-field label{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px}
+.map-field select{width:100%;font-size:12px;padding:5px 6px;border-radius:6px;border:1px solid #b7cbd6;background:white;color:var(--ink)}
+.checker-actions{flex-wrap:wrap;gap:9px}
+.btn-primary{background:#08685e;color:white;border:1px solid #08685e;border-radius:9px;padding:10px 16px;font:600 14px inherit;cursor:pointer}
+.btn-primary:hover{background:#0a7e72}
+.btn-secondary{background:white;color:var(--ink);border:1px solid #b7cbd6;border-radius:9px;padding:10px 14px;font:600 14px inherit;cursor:pointer}
+.btn-secondary:hover{border-color:var(--green);background:#f2faf8}
+.btn-secondary:disabled{opacity:.45;cursor:not-allowed}
+.msg{margin-top:12px;font-size:13px;padding:10px 12px;border-radius:8px;display:none}
+.msg.show{display:block}.msg.err{background:#ffe8ea;color:#8c222b;border:1px solid #f4c2c7}.msg.ok{background:#e3f7f0;color:#05594e;border:1px solid #b8e8d7}
+.tbl-wrap{margin-top:14px;overflow-x:auto;border:1px solid var(--line);border-radius:10px;display:none}
+.tbl-wrap.show{display:block}
+.tbl-wrap table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+.tbl-wrap th,.tbl-wrap td{padding:9px 10px;border-bottom:1px solid #e5edf2;overflow-wrap:anywhere}
+.tbl-wrap th{background:#eef4f7;color:#3d5669;font-size:12px}
+.tbl-wrap td{font-family:var(--mono)}
+.pill-ok{background:#d7f5e8;color:#096447;font-weight:700;padding:3px 7px;border-radius:5px;display:inline-block}
+.pill-err{background:#ffebcc;color:#8a4300;font-weight:700;padding:3px 7px;border-radius:5px;display:inline-block}
 footer{border-radius:15px;padding:24px 28px;background:#102e43;color:white;margin:18px 0 12px}
-footer h2{font-size:23px}
+footer h2{font-size:22px}
 footer p{color:#d2e2eb;font-size:15px;margin-top:3px}
 .actions{gap:20px;font-size:14px;flex-shrink:0}
-.cta{background:#83ecd2;color:#0b3540;border-radius:8px;padding:13px 18px;font-weight:700;text-decoration:none;font-size:15px}
+.cta{background:#83ecd2;color:#0b3540;border-radius:8px;padding:12px 18px;font-weight:700;text-decoration:none;font-size:15px}
 .cta:hover{background:#adf6e5}
-.note{color:var(--muted);font-size:13px;margin:16px 0 25px}
+.note{color:var(--muted);font-size:13px;margin:14px 0 26px}
 @media(max-width:1020px){
 #picker{grid-template-columns:repeat(3,1fr)}
-article{padding:14px 10px} .heading{gap:3px;flex-wrap:wrap}
+article{padding:14px 10px}.heading{gap:3px;flex-wrap:wrap}
 .stats div{min-width:70px;padding-left:10px}
 footer{flex-wrap:wrap}
 }
 @media(max-width:760px){
-.intro{margin:22px 0;align-items:start;flex-direction:column;gap:20px}
+nav{gap:6px}.nav-links{width:100%}.nav-links a{padding:4px 7px;font-size:12px}
+.intro{margin:20px 0;align-items:start;flex-direction:column;gap:16px}
 .stats{width:100%}.stats div{width:33%}
-#cards{grid-template-columns:1fr}article{padding:15px 17px}
+#cards,.checker-grid{grid-template-columns:1fr}article{padding:15px 17px}
 article+article:before{top:-26px;left:calc(50% - 15px);transform:rotate(90deg)}
 dl{margin-top:10px}dl div{min-height:32px;padding:4px 8px}
 .reason{align-items:start;flex-direction:column;gap:6px}
 .section{align-items:start;flex-direction:column;gap:2px}
-#picker{grid-template-columns:repeat(2,1fr);gap:8px}button{padding:11px}button small{margin:0 0 6px}
-footer{padding:20px}.actions{flex-wrap:wrap;gap:12px;flex-shrink:1}
-.brand{font-size:15px;gap:7px}.repo{font-size:13px}
-.missing{padding:15px 8px}
+#picker{grid-template-columns:repeat(2,1fr);gap:8px}#picker button{padding:10px}#picker button small{margin:0 0 6px}
+.badge{font-size:11px;padding:3px 6px}
+.checker{padding:14px}.map-grid{grid-template-columns:1fr 1fr}.checker-actions button{width:100%}
+footer{padding:20px}.actions{flex-wrap:wrap;gap:12px;flex-shrink:1;width:100%}.cta{width:100%;text-align:center}
+.brand{font-size:15px;gap:7px}.missing{padding:15px 8px}
 }
 </style>
 </head>
 <body>
-<header><nav aria-label="Project">
-<div class="brand"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#12364b"/><path d="M7 11l8 15 14-17M19 27l9-11" stroke="#80efd2" stroke-width="3.5" fill="none"/></svg>VL Automation</div>
-<a class="repo" href="https://github.com/vl-automation/pdf-catalog-validator">View on GitHub ↗</a>
+<header><nav aria-label="Primary">
+<a class="brand" href="https://vl-automation.github.io/"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#12364b"/><path d="M7 11l8 15 14-17M19 27l9-11" stroke="#80efd2" stroke-width="3.5" fill="none"/></svg>VL Automation</a>
+<div class="nav-links">
+<a href="https://vl-automation.github.io/">Hub</a>
+<a href="https://vl-automation.github.io/ap-3way-match-validator/">3-Way Match</a>
+<a href="https://vl-automation.github.io/pdf-catalog-validator/" aria-current="page">PDF Catalog</a>
+<a href="https://vl-automation.github.io/crypto-payout-reconciler/">Crypto Payouts</a>
+<a href="https://vl-automation.github.io/csv-import-check/">CSV Check</a>
+<a href="https://github.com/vl-automation/pdf-catalog-validator" rel="noreferrer">GitHub ↗</a>
+</div>
 </nav></header>
 <main>
 <div class="intro"><div><h1>PDF Catalog Validator</h1>
-<p>Trace a fastener order from the original PDF to the Excel exception report.</p></div>
+<p>Trace a fastener order from the original PDF to the Excel exception report, or test your own Order CSV against a Catalog CSV locally.</p></div>
 <div class="stats"><div><b>6</b>PDF lines</div><div><b>1</b>Match</div><div><b>5</b>Exceptions</div></div></div>
 <div class="section"><h2>Choose a line to inspect</h2><span>02.pdf &nbsp; / &nbsp; Synthetic order &nbsp; / &nbsp; USD per pack</span></div>
 <div id="picker" role="group" aria-label="PDF lines"></div>
 <div id="detail" aria-live="polite" aria-atomic="true"></div>
-<noscript>Enable JavaScript to inspect the six lines.</noscript>
-<footer><div><h2>Check your own supplier format</h2><p>Start with one redacted PDF and a sample catalog.</p></div>
-<div class="actions"><a class="cta" href="mailto:fishvl858@gmail.com?subject=Catalog%20pilot">Request a sample check</a><a href="https://github.com/vl-automation/pdf-catalog-validator">Repository ↗</a></div></footer>
-<p class="note">These results were computed offline from <a href="https://github.com/vl-automation/pdf-catalog-validator/blob/main/samples/02.pdf">02.pdf</a> and <a href="https://github.com/vl-automation/pdf-catalog-validator/blob/main/samples/catalog.csv">catalog.csv</a>. The page displays saved Excel values. No files are uploaded.</p>
+<noscript>Enable JavaScript to inspect the six lines or check local CSVs.</noscript>
+
+<section class="checker" aria-label="Local Order vs Catalog CSV validator">
+<div class="checker-head">
+<div><h2>Test Order CSV vs Catalog CSV Locally (0 bytes uploaded)</h2><p style="font-size:13px;color:var(--muted);margin-top:3px">Check price and pack-size differences in your browser. Auto-detects comma, semicolon, or tab delimiters (UTF-8, up to 2 MB / 10,000 rows).</p></div>
+<span id="cMode" class="mode-pill">Ready for CSVs</span>
+</div>
+<div class="checker-grid">
+<div class="file-box">
+<label for="ordFile">1. Order CSV</label>
+<small>Auto-maps SKU, price, pack size, optional product &amp; size.</small>
+<input id="ordFile" type="file" accept=".csv,.tsv,.txt,text/csv">
+<div id="ordMap" class="map-grid hidden"></div>
+</div>
+<div class="file-box">
+<label for="catFile">2. Catalog CSV</label>
+<small>Master SKU price list (SKU, price, pack size, optional product &amp; size).</small>
+<input id="catFile" type="file" accept=".csv,.tsv,.txt,text/csv">
+<div id="catMap" class="map-grid hidden"></div>
+</div>
+</div>
+<div class="checker-actions">
+<button type="button" id="cRunBtn" class="btn-primary">Run Local Check</button>
+<button type="button" id="cDlBtn" class="btn-secondary">Download 2 Sample CSVs</button>
+<button type="button" id="cResetBtn" class="btn-secondary">Reset</button>
+<button type="button" id="cExpBtn" class="btn-secondary" disabled>Export Exceptions CSV</button>
+</div>
+<div id="cMsg" class="msg" role="status" aria-live="polite"></div>
+<div id="cWrap" class="tbl-wrap">
+<table><thead><tr><th>Line</th><th>SKU</th><th>Check</th><th>Catalog correction</th><th>Pack</th><th>Price</th></tr></thead><tbody id="cBody"></tbody></table>
+</div>
+</section>
+
+<footer><div><h2>Check your own supplier format</h2><p>Start with anonymized column headers or one synthetic PDF and sample catalog.</p></div>
+<div class="actions"><a class="cta" href="mailto:fishvl858@gmail.com?subject=Catalog%20pilot">Request a sample check</a><a href="https://github.com/vl-automation/pdf-catalog-validator" rel="noreferrer">Repository ↗</a></div></footer>
+<p class="note">The six-line preview was computed offline from <a href="https://github.com/vl-automation/pdf-catalog-validator/blob/main/samples/02.pdf" rel="noreferrer">02.pdf</a> and <a href="https://github.com/vl-automation/pdf-catalog-validator/blob/main/samples/catalog.csv" rel="noreferrer">catalog.csv</a>. Local CSV checks run strictly inside your browser tab with zero uploads.</p>
 </main>
 <script>
-// Snapshot of PDF fields, catalog lookups and the saved Excel rows.
+'use strict';
 const rows = [
-  {
-    "pdf": [
-      "FX-105",
-      "Flat washer",
-      "M8",
-      "200",
-      "6.80"
-    ],
-    "ref": [
-      "FX-105",
-      "Flat washer",
-      "M8",
-      "200",
-      "6.80"
-    ],
-    "status": "OK",
-    "correction": null,
-    "line": 1,
-    "excelRow": 5,
-    "actual": [
-      "FX-105",
-      "Flat washer",
-      "M8",
-      "200",
-      "6.80"
-    ]
-  },
-  {
-    "pdf": [
-      "FX-102",
-      "Hex bolt",
-      "M6x25",
-      "50",
-      "9.11"
-    ],
-    "ref": [
-      "FX-102",
-      "Hex bolt",
-      "M6x25",
-      "50",
-      "9.10"
-    ],
-    "status": "PRICE",
-    "correction": "9.10",
-    "line": 2,
-    "excelRow": 5,
-    "actual": [
-      "FX-102",
-      "Hex bolt",
-      "M6x25",
-      "50",
-      "9.11"
-    ]
-  },
-  {
-    "pdf": [
-      "FX-106",
-      "Lock nut",
-      "M10",
-      "10",
-      "7.50"
-    ],
-    "ref": [
-      "FX-106",
-      "Lock nut",
-      "M10",
-      "20",
-      "7.50"
-    ],
-    "status": "PACK",
-    "correction": "20",
-    "line": 3,
-    "excelRow": 6,
-    "actual": [
-      "FX-106",
-      "Lock nut",
-      "M10",
-      "10",
-      "7.50"
-    ]
-  },
-  {
-    "pdf": [
-      "FX-101",
-      "Hex bolt",
-      "M6x25",
-      "50",
-      "8.40"
-    ],
-    "ref": [
-      "FX-101",
-      "Hex bolt",
-      "M6x20",
-      "50",
-      "8.40"
-    ],
-    "status": "SIZE",
-    "correction": "M6x20",
-    "line": 4,
-    "excelRow": 7,
-    "actual": [
-      "FX-101",
-      "Hex bolt",
-      "M6x25",
-      "50",
-      "8.40"
-    ]
-  },
-  {
-    "pdf": [
-      "FX-199",
-      "Hex nut",
-      "M6",
-      "100",
-      "4.20"
-    ],
-    "ref": null,
-    "status": "UNKNOWN_SKU",
-    "correction": null,
-    "line": 5,
-    "excelRow": 8,
-    "actual": [
-      "FX-199",
-      "Hex nut",
-      "M6",
-      "100",
-      "4.20"
-    ]
-  },
-  {
-    "pdf": [
-      "FX-103",
-      "Cap screw",
-      "M8x30",
-      "25",
-      "12.O5"
-    ],
-    "ref": [
-      "FX-103",
-      "Cap screw",
-      "M8x30",
-      "25",
-      "12.75"
-    ],
-    "status": "INVALID_PRICE",
-    "correction": "12.75",
-    "line": 6,
-    "excelRow": 9,
-    "actual": [
-      "FX-103",
-      "Cap screw",
-      "M8x30",
-      "25",
-      "12.O5"
-    ]
-  }
+  {"pdf":["FX-105","Flat washer","M8","200","6.80"],"ref":["FX-105","Flat washer","M8","200","6.80"],"status":"OK","correction":null,"line":1,"excelRow":5,"actual":["FX-105","Flat washer","M8","200","6.80"]},
+  {"pdf":["FX-102","Hex bolt","M6x25","50","9.11"],"ref":["FX-102","Hex bolt","M6x25","50","9.10"],"status":"PRICE","correction":"9.10","line":2,"excelRow":5,"actual":["FX-102","Hex bolt","M6x25","50","9.11"]},
+  {"pdf":["FX-106","Lock nut","M10","10","7.50"],"ref":["FX-106","Lock nut","M10","20","7.50"],"status":"PACK","correction":"20","line":3,"excelRow":6,"actual":["FX-106","Lock nut","M10","10","7.50"]},
+  {"pdf":["FX-101","Hex bolt","M6x25","50","8.40"],"ref":["FX-101","Hex bolt","M6x20","50","8.40"],"status":"SIZE","correction":"M6x20","line":4,"excelRow":7,"actual":["FX-101","Hex bolt","M6x25","50","8.40"]},
+  {"pdf":["FX-199","Hex nut","M6","100","4.20"],"ref":null,"status":"UNKNOWN_SKU","correction":null,"line":5,"excelRow":8,"actual":["FX-199","Hex nut","M6","100","4.20"]},
+  {"pdf":["FX-103","Cap screw","M8x30","25","12.O5"],"ref":["FX-103","Cap screw","M8x30","25","12.75"],"status":"INVALID_PRICE","correction":"12.75","line":6,"excelRow":9,"actual":["FX-103","Cap screw","M8x30","25","12.O5"]}
 ];
 const checks = {
- OK: [-1,'#096447','#d7f5e8','Every field matches. This line appears in Results only.'],
- PRICE: [4,'#8a4300','#ffebcc','The submitted price is $0.01 above the catalog price per pack. Excel keeps the original price.'],
- PACK: [3,'#174e9d','#deecff','The order lists 10 pieces per pack. The catalog specifies 20 for this SKU.'],
- SIZE: [2,'#6431a0','#efe4ff','The bolt is 5 mm longer than specified for FX-101. A matching size on another SKU does not override this check.'],
- UNKNOWN_SKU: [0,'#952355','#fce1ed','FX-199 has no catalog entry. Excel leaves the correction blank, even though a similar hex nut exists.'],
- INVALID_PRICE: [4,'#ac2929','#ffe2dc','12.O5 contains the letter O. Excel preserves the text. The same rule rejects leading zeros such as 09.10.']
+  OK: [-1, '#096447', '#d7f5e8', 'Every field matches. This line appears in Results only.'],
+  PRICE: [4, '#8a4300', '#ffebcc', 'The submitted price is 0.01 above the catalog price per pack. Excel keeps the original price.'],
+  PACK: [3, '#174e9d', '#deecff', 'The order lists 10 pieces per pack. The catalog specifies 20 for this SKU.'],
+  SIZE: [2, '#6431a0', '#efe4ff', 'The bolt is 5 mm longer than specified for FX-101. A matching size on another SKU does not override this check.'],
+  UNKNOWN_SKU: [0, '#952355', '#fce1ed', 'FX-199 has no catalog entry. Excel leaves the correction blank, even though a similar hex nut exists.'],
+  INVALID_PRICE: [4, '#ac2929', '#ffe2dc', '12.O5 contains the letter O. Excel preserves the text. The same rule rejects leading zeros such as 09.10.']
 };
 const icons = [
- '<path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/>',
- '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/>',
- '<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M2 15h20M9 9v12"/>'
+  '<path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/>',
+  '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/>',
+  '<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 9h20M2 15h20M9 9v12"/>'
 ];
-const picker = document.querySelector('#picker');
-const detail = document.querySelector('#detail');
-const labels = ['SKU','Product','Size','Pieces / pack','USD / pack'];
-function colors(el,status) {
- const [,fg,bg] = checks[status];
- el.style.setProperty('--fg',fg);
- el.style.setProperty('--tint',bg);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const picker = $('picker');
+const detail = $('detail');
+const labels = ['SKU', 'Product', 'Size', 'Pieces / pack', 'USD / pack'];
+
+function colors(el, status) {
+  const [, fg, bg] = checks[status];
+  el.style.setProperty('--fg', fg);
+  el.style.setProperty('--tint', bg);
 }
-function card(i,title,meta,keys,values,highlight) {
- const content = values ? '<dl>'+keys.map((k,n)=>
-   '<div class="'+(n===highlight?(i===1?'ref':'diff'):'')+'"><dt>'+k+'</dt><dd>'+values[n]+'</dd></div>'
- ).join('')+'</dl>' : '<p class="missing"><b>No matching SKU</b>The catalog has no record for FX-199. No replacement was selected.</p>';
- return '<article class="'+(i===2?'result':'')+'"><div class="heading"><h3><svg aria-hidden="true" viewBox="0 0 24 24">'+icons[i]+'</svg>'+title+'</h3><span class="tag">'+meta+'</span></div>'+content+'</article>';
+function card(i, title, meta, keys, values, highlight) {
+  const content = values
+    ? '<dl>' + keys.map((k, n) => '<div class="' + (n === highlight ? (i === 1 ? 'ref' : 'diff') : '') + '"><dt>' + esc(k) + '</dt><dd>' + esc(values[n]) + '</dd></div>').join('') + '</dl>'
+    : '<p class="missing"><b>No matching SKU</b>The catalog has no record for FX-199. No replacement was selected.</p>';
+  return '<article class="' + (i === 2 ? 'result' : '') + '"><div class="heading"><h3><svg aria-hidden="true" viewBox="0 0 24 24">' + icons[i] + '</svg>' + esc(title) + '</h3><span class="tag">' + esc(meta) + '</span></div>' + content + '</article>';
 }
 function select(i) {
- const {pdf,ref,status,correction,line,excelRow,actual}=rows[i];
- const [field,,,reason]=checks[status];
- const ok=status==='OK';
- Array.from(picker.children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
- colors(detail,status);
- detail.innerHTML='<div id="cards">'+
-   card(0,'PDF input','Line '+line,labels,pdf,field)+
-   card(1,'Catalog','CSV',labels,ref,field)+
-   card(2,'Excel output',(ok?'Results':'Exceptions')+' · '+excelRow,
-    ['PDF line','SKU','Check',ok?'USD / pack':field===0?'Product':labels[field],'Catalog correction'],
-    [line,actual[0],status,actual[ok?4:field===0?1:field],correction??'—'],2)+
-   '</div><div class="reason"><span class="badge">'+status+'</span><p>'+reason+'</p></div>';
+  const { pdf, ref, status, correction, line, excelRow, actual } = rows[i];
+  const [field, , , reason] = checks[status];
+  const ok = status === 'OK';
+  Array.from(picker.children).forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+  colors(detail, status);
+  detail.innerHTML = '<div id="cards">' +
+    card(0, 'PDF input', 'Line ' + line, labels, pdf, field) +
+    card(1, 'Catalog', 'CSV', labels, ref, field) +
+    card(2, 'Excel output', (ok ? 'Results' : 'Exceptions') + ' · ' + excelRow,
+      ['PDF line', 'SKU', 'Check', ok ? 'USD / pack' : field === 0 ? 'Product' : labels[field], 'Catalog correction'],
+      [line, actual[0], status, actual[ok ? 4 : field === 0 ? 1 : field], correction ?? '—'], 2) +
+    '</div><div class="reason"><span class="badge">' + esc(status) + '</span><p>' + esc(reason) + '</p></div>';
 }
-rows.forEach(({pdf,status},i)=>{
- const b=document.createElement('button');
- b.type='button';
- b.innerHTML='<b>'+pdf[0]+'</b><small>'+pdf[1]+'</small><span class="badge">'+status+'</span>';
- colors(b,status);
- b.onclick=()=>select(i);
- picker.append(b);
+rows.forEach(({ pdf, status }, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.innerHTML = '<b>' + esc(pdf[0]) + '</b><small>' + esc(pdf[1]) + '</small><span class="badge">' + esc(status) + '</span>';
+  colors(b, status);
+  b.onclick = () => select(i);
+  picker.append(b);
 });
 select(2);
+
+// Local Order CSV vs Catalog CSV checker
+const C_ALIASES = {
+  sku: ['sku', 'item', 'item_code', 'product_code', 'part_no', 'code', 'sku_code'],
+  price: ['price', 'usd', 'usd_pack', 'usdpack', 'unit_price', 'rate', 'cost', 'price_per_pack'],
+  pack: ['pack', 'pcs_pack', 'pcspack', 'pack_size', 'qty_per_pack', 'uom_qty', 'pack_qty'],
+  product: ['product', 'name', 'description', 'item_name'],
+  size: ['size', 'dimension', 'dimensions', 'spec']
+};
+const C_FIELDS = [
+  { key: 'sku', label: 'SKU *', req: true },
+  { key: 'pack', label: 'Pack size *', req: true },
+  { key: 'price', label: 'Price *', req: true },
+  { key: 'product', label: 'Product (opt.)', req: false },
+  { key: 'size', label: 'Size (opt.)', req: false }
+];
+let pOrd = null, pCat = null, customResults = [];
+
+function setCMsg(kind, text) {
+  const b = $('cMsg');
+  b.className = 'msg' + (text ? ' show ' + kind : '');
+  b.textContent = text || '';
+}
+function detectDelim(text) {
+  let first = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') inQ = !inQ;
+    if (!inQ && (c === '\n' || c === '\r')) break;
+    first += c;
+  }
+  const cnt = { ',': 0, ';': 0, '\t': 0 };
+  inQ = false;
+  for (let i = 0; i < first.length; i++) {
+    const c = first[i];
+    if (c === '"') inQ = !inQ;
+    else if (!inQ && c in cnt) cnt[c]++;
+  }
+  let best = ',', max = cnt[','];
+  for (const d of [';', '\t']) if (cnt[d] > max) { max = cnt[d]; best = d; }
+  return best;
+}
+function parseCsvLocal(text, label) {
+  text = text.replace(/^\uFEFF/, '');
+  if (!text.trim()) throw new Error(label + ': file is empty.');
+  const d = detectDelim(text);
+  const out = [];
+  let row = [], val = '', inQ = false, endQ = false;
+  for (let i = 0; i <= text.length; i++) {
+    const c = text[i] ?? '\n';
+    if (inQ) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { val += '"'; i++; }
+        else { inQ = false; endQ = true; }
+      } else val += c;
+      continue;
+    }
+    if (c === d || c === '\n' || c === '\r') {
+      row.push(val); val = ''; endQ = false;
+      if (row.length > 100) throw new Error(label + ': too many columns (limit 100).');
+      if (c !== d) {
+        if (c === '\r' && text[i + 1] === '\n') i++;
+        if (row.length > 1 || row[0] !== '') out.push(row);
+        row = [];
+        if (out.length > 10001) throw new Error(label + ': exceeds 10,000 rows limit.');
+      }
+      continue;
+    }
+    if (endQ || (c === '"' && val)) throw new Error(label + ': malformed quotes on record ' + (out.length + 1) + '.');
+    if (c === '"') inQ = true;
+    else val += c;
+  }
+  if (inQ) throw new Error(label + ': unclosed quote on record ' + (out.length + 1) + '.');
+  if (out.length < 2) throw new Error(label + ': header found, but no data rows.');
+  const headers = out[0].map(h => h.trim());
+  if (headers.some(h => !h)) throw new Error(label + ': empty column header detected.');
+  const dataRows = [];
+  for (let i = 1; i < out.length; i++) {
+    if (out[i].length !== headers.length) throw new Error(label + ' line ' + (i + 1) + ': column count mismatch.');
+    dataRows.push({ line: i + 1, cells: out[i].map(v => v.trim()) });
+  }
+  return { headers, rows: dataRows };
+}
+function normH(h) { return h.toLowerCase().trim().replace(/[\s/-]+/g, '_').replace(/[^a-z0-9_]/g, ''); }
+function mapAuto(headers) {
+  const norm = headers.map(normH), used = new Set(), m = {};
+  for (const f of C_FIELDS) {
+    let idx = -1;
+    for (const c of C_ALIASES[f.key]) {
+      const i = norm.indexOf(c);
+      if (i !== -1 && !used.has(i)) { idx = i; break; }
+    }
+    m[f.key] = idx;
+    if (idx !== -1) used.add(idx);
+  }
+  return m;
+}
+function drawMap(boxId, headers, mapping) {
+  const box = $(boxId);
+  box.replaceChildren();
+  box.classList.remove('hidden');
+  for (const f of C_FIELDS) {
+    const div = document.createElement('div');
+    div.className = 'map-field';
+    const lbl = document.createElement('label');
+    const sid = boxId + '_' + f.key;
+    lbl.htmlFor = sid;
+    lbl.textContent = f.label;
+    const sel = document.createElement('select');
+    sel.id = sid;
+    sel.add(new Option(f.req ? '— select —' : '— none —', '-1'));
+    headers.forEach((h, i) => sel.add(new Option(h, String(i))));
+    sel.value = String(mapping[f.key] ?? -1);
+    div.append(lbl, sel);
+    box.append(div);
+  }
+}
+function getMap(boxId) {
+  const m = {};
+  for (const f of C_FIELDS) m[f.key] = Number($(boxId + '_' + f.key)?.value ?? -1);
+  return m;
+}
+function parseCentsStrict(s) {
+  if (!/^(?:0|[1-9][0-9]{0,8})\.[0-9]{2}$/.test(s)) return null;
+  const [w, f] = s.split('.');
+  const val = BigInt(w) * 100n + BigInt(f);
+  return val > 0n ? val : null;
+}
+function parsePackStrict(s) {
+  return /^[1-9][0-9]{0,8}$/.test(s) ? BigInt(s) : null;
+}
+async function readLocalCsv(input, label) {
+  const f = input.files && input.files[0];
+  if (!f) return null;
+  if (f.size > 2000000) throw new Error(label + ': file exceeds 2 MB limit.');
+  const buf = await f.arrayBuffer();
+  try { return parseCsvLocal(new TextDecoder('utf-8', { fatal: true }).decode(buf), label); }
+  catch (e) { throw e instanceof TypeError ? new Error(label + ': file is not valid UTF-8.') : e; }
+}
+$('ordFile').onchange = async () => {
+  try {
+    pOrd = await readLocalCsv($('ordFile'), 'Order CSV');
+    if (pOrd) { drawMap('ordMap', pOrd.headers, mapAuto(pOrd.headers)); setCMsg('', ''); }
+    else $('ordMap').classList.add('hidden');
+  } catch (e) { pOrd = null; $('ordMap').classList.add('hidden'); setCMsg('err', e.message); }
+};
+$('catFile').onchange = async () => {
+  try {
+    pCat = await readLocalCsv($('catFile'), 'Catalog CSV');
+    if (pCat) { drawMap('catMap', pCat.headers, mapAuto(pCat.headers)); setCMsg('', ''); }
+    else $('catMap').classList.add('hidden');
+  } catch (e) { pCat = null; $('catMap').classList.add('hidden'); setCMsg('err', e.message); }
+};
+$('cRunBtn').onclick = () => {
+  try {
+    if (!pOrd || !pCat) throw new Error('Please select both Order CSV and Catalog CSV.');
+    const om = getMap('ordMap'), cm = getMap('catMap');
+    for (const req of ['sku', 'pack', 'price']) {
+      if (om[req] < 0) throw new Error('Order CSV: please map required "' + req + '" column.');
+      if (cm[req] < 0) throw new Error('Catalog CSV: please map required "' + req + '" column.');
+    }
+    const cat = new Map();
+    for (const r of pCat.rows) {
+      const sku = r.cells[cm.sku];
+      const packVal = parsePackStrict(r.cells[cm.pack]);
+      const priceVal = parseCentsStrict(r.cells[cm.price]);
+      if (!sku || cat.has(sku) || !packVal || !priceVal) {
+        throw new Error('Catalog CSV line ' + r.line + ': invalid or duplicate catalog SKU "' + sku + '".');
+      }
+      cat.set(sku, {
+        packRaw: r.cells[cm.pack], packVal,
+        priceRaw: r.cells[cm.price], priceVal,
+        product: cm.product >= 0 ? r.cells[cm.product] : null,
+        size: cm.size >= 0 ? r.cells[cm.size] : null
+      });
+    }
+    const skuCounts = new Map();
+    for (const r of pOrd.rows) {
+      const sku = r.cells[om.sku];
+      skuCounts.set(sku, (skuCounts.get(sku) || 0) + 1);
+    }
+    customResults = [];
+    for (const r of pOrd.rows) {
+      const sku = r.cells[om.sku];
+      const packRaw = r.cells[om.pack];
+      const priceRaw = r.cells[om.price];
+      const prodRaw = om.product >= 0 ? r.cells[om.product] : '';
+      const sizeRaw = om.size >= 0 ? r.cells[om.size] : '';
+      const issues = [], corr = [];
+      if ((skuCounts.get(sku) || 0) > 1) issues.push('DUPLICATE');
+      const ref = cat.get(sku);
+      if (!ref) issues.push('UNKNOWN_SKU');
+      if (ref && ref.product && om.product >= 0 && prodRaw !== ref.product) { issues.push('PRODUCT'); corr.push(ref.product); }
+      if (ref && ref.size && om.size >= 0 && sizeRaw !== ref.size) { issues.push('SIZE'); corr.push(ref.size); }
+      const pVal = parsePackStrict(packRaw);
+      if (!pVal) { issues.push('INVALID_PACK'); if (ref) corr.push(ref.packRaw); }
+      else if (ref && pVal !== ref.packVal) { issues.push('PACK'); corr.push(ref.packRaw); }
+      const cVal = parseCentsStrict(priceRaw);
+      if (!cVal) { issues.push('INVALID_PRICE'); if (ref) corr.push(ref.priceRaw); }
+      else if (ref && cVal !== ref.priceVal) { issues.push('PRICE'); corr.push(ref.priceRaw); }
+      customResults.push({
+        line: r.line - 1, sku, status: issues.length ? issues.join(', ') : 'OK',
+        correction: corr.length ? corr.join(' / ') : '',
+        product: prodRaw, size: sizeRaw, pack: packRaw, price: priceRaw
+      });
+    }
+    const flagged = customResults.filter(x => x.status !== 'OK').length;
+    const tb = $('cBody');
+    tb.replaceChildren();
+    for (const x of customResults) {
+      const tr = document.createElement('tr');
+      const cls = x.status === 'OK' ? 'pill-ok' : 'pill-err';
+      tr.innerHTML = '<td>' + x.line + '</td><td>' + esc(x.sku) + '</td><td><span class="' + cls + '">' + esc(x.status) + '</span></td><td>' + esc(x.correction || '—') + '</td><td>' + esc(x.pack) + '</td><td>' + esc(x.price) + '</td>';
+      tb.append(tr);
+    }
+    $('cWrap').classList.add('show');
+    $('cExpBtn').disabled = flagged === 0;
+    $('cMode').textContent = customResults.length + ' lines · ' + flagged + ' flagged';
+    $('cMode').className = 'mode-pill custom';
+    setCMsg('ok', 'Checked locally (0 bytes uploaded): ' + customResults.length + ' rows, ' + flagged + ' exceptions.');
+  } catch (e) { setCMsg('err', e.message || 'Check failed.'); }
+};
+function csvEsc(v) {
+  let s = v == null ? '' : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function dlCsv(name, text) {
+  const b = new Blob(['\uFEFF' + text], { type: 'text/csv;charset=utf-8' });
+  const u = URL.createObjectURL(b);
+  const a = document.createElement('a');
+  a.href = u; a.download = name;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
+}
+$('cExpBtn').onclick = () => {
+  const hdr = ['Line', 'SKU', 'Check', 'Catalog correction', 'Product', 'Size', 'Pcs/pack', 'USD/pack'];
+  const lines = [hdr.map(csvEsc).join(',')];
+  for (const x of customResults.filter(r => r.status !== 'OK')) {
+    lines.push([x.line, x.sku, x.status, x.correction, x.product, x.size, x.pack, x.price].map(csvEsc).join(','));
+  }
+  dlCsv('catalog_check_exceptions.csv', lines.join('\r\n') + '\r\n');
+};
+$('cDlBtn').onclick = () => {
+  const catCsv = 'sku,product,size,pack,usd\r\nFX-101,Hex bolt,M6x20,50,8.40\r\nFX-102,Hex bolt,M6x25,50,9.10\r\nFX-106,Lock nut,M10,20,7.50\r\n';
+  const ordCsv = 'item_code,item_name,spec,pack_size,unit_price\r\nFX-106,Lock nut,M10,10,7.50\r\nFX-102,Hex bolt,M6x25,50,9.11\r\nFX-101,Hex bolt,M6x20,50,8.40\r\nFX-199,Hex nut,M6,100,4.20\r\n';
+  dlCsv('sample_order.csv', ordCsv);
+  setTimeout(() => dlCsv('sample_catalog.csv', catCsv), 200);
+};
+$('cResetBtn').onclick = () => {
+  $('ordFile').value = ''; $('catFile').value = '';
+  $('ordMap').classList.add('hidden'); $('catMap').classList.add('hidden');
+  pOrd = pCat = null; customResults = [];
+  $('cBody').replaceChildren(); $('cWrap').classList.remove('show');
+  $('cExpBtn').disabled = true;
+  $('cMode').textContent = 'Ready for CSVs'; $('cMode').className = 'mode-pill';
+  setCMsg('', '');
+  select(2);
+};
 </script>
 </body>
 </html>

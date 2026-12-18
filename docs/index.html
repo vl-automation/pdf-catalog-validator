@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://vl-automation.github.io/pdf-catalog-validator/">
-<meta name="description" content="Explore six real results from a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser with zero uploads.">
+<meta name="description" content="Explore six real results from a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser without file uploads.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vl-automation.github.io/pdf-catalog-validator/">
 <meta property="og:title" content="PDF Catalog Validator · VL Automation">
-<meta property="og:description" content="Explore six real results from a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser with zero uploads.">
+<meta property="og:description" content="Explore six real results from a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser without file uploads.">
 <meta property="og:image" content="https://vl-automation.github.io/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -165,7 +165,7 @@ footer{padding:20px}.actions{flex-wrap:wrap;gap:12px;flex-shrink:1;width:100%}.c
 
 <section class="checker" aria-label="Local Order vs Catalog CSV validator">
 <div class="checker-head">
-<div><h2>Test Order CSV vs Catalog CSV Locally (0 bytes uploaded)</h2><p style="font-size:13px;color:var(--muted);margin-top:3px">Check price and pack-size differences in your browser. Auto-detects comma, semicolon, or tab delimiters (UTF-8, up to 2 MB / 10,000 rows).</p></div>
+<div><h2>Test Order CSV vs Catalog CSV Locally (in your browser)</h2><p style="font-size:13px;color:var(--muted);margin-top:3px">Browser tool checks two CSV files only — no PDF upload or OCR. Check price and pack-size differences in your browser. Auto-detects comma, semicolon, or tab delimiters (UTF-8, up to 2 MB / 10,000 rows).</p></div>
 <span id="cMode" class="mode-pill">Ready for CSVs</span>
 </div>
 <div class="checker-grid">
@@ -196,7 +196,7 @@ footer{padding:20px}.actions{flex-wrap:wrap;gap:12px;flex-shrink:1;width:100%}.c
 
 <footer><div><h2>Check your own supplier format</h2><p>Start with anonymized column headers or one synthetic PDF and sample catalog.</p></div>
 <div class="actions"><a class="cta" href="mailto:fishvl858@gmail.com?subject=Catalog%20pilot">Request a sample check</a><a href="https://github.com/vl-automation/pdf-catalog-validator" rel="noreferrer">Repository ↗</a></div></footer>
-<p class="note">The six-line preview was computed offline from <a href="https://github.com/vl-automation/pdf-catalog-validator/blob/main/samples/02.pdf" rel="noreferrer">02.pdf</a> and <a href="https://github.com/vl-automation/pdf-catalog-validator/blob/main/samples/catalog.csv" rel="noreferrer">catalog.csv</a>. Local CSV checks run strictly inside your browser tab with zero uploads.</p>
+<p class="note">The six-line preview was computed offline from <a href="https://github.com/vl-automation/pdf-catalog-validator/blob/main/samples/02.pdf" rel="noreferrer">02.pdf</a> and <a href="https://github.com/vl-automation/pdf-catalog-validator/blob/main/samples/catalog.csv" rel="noreferrer">catalog.csv</a>. Your CSV data is processed locally in your browser without file uploads. Hosted on GitHub Pages.</p>
 </main>
 <script>
 'use strict';
@@ -484,7 +484,7 @@ $('cRunBtn').onclick = () => {
     $('cExpBtn').disabled = flagged === 0;
     $('cMode').textContent = customResults.length + ' lines · ' + flagged + ' flagged';
     $('cMode').className = 'mode-pill custom';
-    setCMsg('ok', 'Checked locally (0 bytes uploaded): ' + customResults.length + ' rows, ' + flagged + ' exceptions.');
+    setCMsg('ok', 'Checked locally in your browser: ' + customResults.length + ' rows, ' + flagged + ' exceptions.');
   } catch (e) { setCMsg('err', e.message || 'Check failed.'); }
 };
 function csvEsc(v) {

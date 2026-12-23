@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <link rel="canonical" href="https://vl-automation.github.io/pdf-catalog-validator/">
-<meta name="description" content="Explore six real results from a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser without file uploads.">
+<meta name="description" content="Explore six validation checks on a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser without file uploads.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vl-automation.github.io/pdf-catalog-validator/">
 <meta property="og:title" content="PDF Catalog Validator · VL Automation">
-<meta property="og:description" content="Explore six real results from a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser without file uploads.">
+<meta property="og:description" content="Explore six validation checks on a synthetic fastener order, or check your own Order CSV vs Catalog CSV locally in your browser without file uploads.">
 <meta property="og:image" content="https://vl-automation.github.io/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -104,12 +104,14 @@ dl .ref,dl .ref:nth-child(odd){background:#dcf6ee;color:var(--green)}
 .btn-secondary:disabled{opacity:.45;cursor:not-allowed}
 .msg{margin-top:12px;font-size:13px;padding:10px 12px;border-radius:8px;display:none}
 .msg.show{display:block}.msg.err{background:#ffe8ea;color:#8c222b;border:1px solid #f4c2c7}.msg.ok{background:#e3f7f0;color:#05594e;border:1px solid #b8e8d7}
-.tbl-wrap{margin-top:14px;overflow-x:auto;border:1px solid var(--line);border-radius:10px;display:none}
+.tbl-wrap{margin-top:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border:1px solid var(--line);border-radius:10px;display:none}
 .tbl-wrap.show{display:block}
-.tbl-wrap table{width:100%;border-collapse:collapse;font-size:13px;text-align:left}
+.tbl-wrap table{width:100%;min-width:560px;border-collapse:collapse;font-size:13px;text-align:left}
 .tbl-wrap th,.tbl-wrap td{padding:9px 10px;border-bottom:1px solid #e5edf2;overflow-wrap:anywhere}
 .tbl-wrap th{background:#eef4f7;color:#3d5669;font-size:12px}
 .tbl-wrap td{font-family:var(--mono)}
+.tbl-wrap th,.tbl-wrap td:nth-child(5),.tbl-wrap td:nth-child(6){white-space:nowrap;overflow-wrap:normal}
+.tbl-wrap:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .pill-ok{background:#d7f5e8;color:#096447;font-weight:700;padding:3px 7px;border-radius:5px;display:inline-block}
 .pill-err{background:#ffebcc;color:#8a4300;font-weight:700;padding:3px 7px;border-radius:5px;display:inline-block}
 footer{border-radius:15px;padding:24px 28px;background:#102e43;color:white;margin:18px 0 12px}
@@ -140,23 +142,27 @@ dl{margin-top:10px}dl div{min-height:32px;padding:4px 8px}
 footer{padding:20px}.actions{flex-wrap:wrap;gap:12px;flex-shrink:1;width:100%}.cta{width:100%;text-align:center}
 .brand{font-size:15px;gap:7px}.missing{padding:15px 8px}
 }
+.pilot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 16px;padding:12px 16px;margin:0 0 20px;background:#e6f7f3;border:1px solid #b6e4da;border-radius:10px;color:#14483f;font-size:14px;font-weight:600;line-height:1.5}
+.pilot a{color:#075d52;text-underline-offset:3px;overflow-wrap:anywhere}
+.pilot a:hover{color:#102e43}
+footer .terms{margin-top:9px;font-weight:650}
+footer .scope{font-size:14px;margin-top:6px}
 </style>
 </head>
 <body>
 <header><nav aria-label="Primary">
-<a class="brand" href="https://vl-automation.github.io/"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#12364b"/><path d="M7 11l8 15 14-17M19 27l9-11" stroke="#80efd2" stroke-width="3.5" fill="none"/></svg>VL Automation</a>
+<span class="brand"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#12364b"/><path d="M7 11l8 15 14-17M19 27l9-11" stroke="#80efd2" stroke-width="3.5" fill="none"/></svg>VL Automation</span>
 <div class="nav-links">
-<a href="https://vl-automation.github.io/">Hub</a>
 <a href="https://vl-automation.github.io/ap-3way-match-validator/">3-Way Match</a>
 <a href="https://vl-automation.github.io/pdf-catalog-validator/" aria-current="page">PDF Catalog</a>
 <a href="https://vl-automation.github.io/csv-import-check/">CSV Check</a>
-<a href="https://github.com/vl-automation/pdf-catalog-validator" rel="noreferrer">GitHub ↗</a>
 </div>
 </nav></header>
 <main>
 <div class="intro"><div><h1>PDF Catalog Validator</h1>
-<p>Trace a fastener order from the original PDF to the Excel exception report, or test your own Order CSV against a Catalog CSV locally.</p></div>
+<p>The browser demo compares two CSV exports. The USD 200 pilot covers supplier price lists in PDF or Excel.</p></div>
 <div class="stats"><div><b>6</b>PDF lines</div><div><b>1</b>Match</div><div><b>5</b>Exceptions</div></div></div>
+<div class="pilot"><span>Fixed-scope pilot: USD 200 · 2–3 business days · Static Excel report only · Async written delivery</span><a href="mailto:fishvl858@gmail.com?subject=Catalog%20pilot">fishvl858@gmail.com</a></div>
 <div class="section"><h2>Choose a line to inspect</h2><span>02.pdf &nbsp; / &nbsp; Synthetic order &nbsp; / &nbsp; USD per pack</span></div>
 <div id="picker" role="group" aria-label="PDF lines"></div>
 <div id="detail" aria-live="polite" aria-atomic="true"></div>
@@ -188,14 +194,16 @@ footer{padding:20px}.actions{flex-wrap:wrap;gap:12px;flex-shrink:1;width:100%}.c
 <button type="button" id="cExpBtn" class="btn-secondary" disabled>Export Exceptions CSV</button>
 </div>
 <div id="cMsg" class="msg" role="status" aria-live="polite"></div>
-<div id="cWrap" class="tbl-wrap">
+<div id="cWrap" class="tbl-wrap" role="region" aria-label="CSV check results" tabindex="0">
 <table><thead><tr><th>Line</th><th>SKU</th><th>Check</th><th>Catalog correction</th><th>Pack</th><th>Price</th></tr></thead><tbody id="cBody"></tbody></table>
 </div>
 </section>
 
-<footer><div><h2>Check your own supplier format</h2><p>Start with anonymized column headers or one synthetic PDF and sample catalog.</p></div>
-<div class="actions"><a class="cta" href="mailto:fishvl858@gmail.com?subject=Catalog%20pilot">Request a sample check</a><a href="https://github.com/vl-automation/pdf-catalog-validator" rel="noreferrer">Repository ↗</a></div></footer>
-<p class="note">The six-line preview was computed offline from <a href="https://github.com/vl-automation/pdf-catalog-validator/blob/main/samples/02.pdf" rel="noreferrer">02.pdf</a> and <a href="https://github.com/vl-automation/pdf-catalog-validator/blob/main/samples/catalog.csv" rel="noreferrer">catalog.csv</a>. Your CSV data is processed locally in your browser without file uploads. Hosted on GitHub Pages.</p>
+<footer><div><h2>Check your own supplier format</h2><p>Start with anonymized column headers or one synthetic PDF and sample catalog.</p>
+<p class="terms">USD 200 fixed (standard rate USD 40/hr; 1 correction round included)</p>
+<p class="scope">The deliverable is a static Excel report only, and the Subcontractor's pre-existing scripts, templates and tools are not part of it and are not transferred.</p></div>
+<div class="actions"><a class="cta" href="mailto:fishvl858@gmail.com?subject=Catalog%20pilot">Request a sample check</a></div></footer>
+<p class="note">The six-line preview was computed offline from <a href="samples/02.pdf" download>02.pdf</a> and <a href="samples/catalog.csv" download>catalog.csv</a>. Your CSV data is processed locally in your browser without file uploads. Hosted on GitHub Pages.</p>
 </main>
 <script>
 'use strict';

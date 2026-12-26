@@ -118,8 +118,6 @@ footer{border-radius:15px;padding:24px 28px;background:#102e43;color:white;margi
 footer h2{font-size:22px}
 footer p{color:#d2e2eb;font-size:15px;margin-top:3px}
 .actions{gap:20px;font-size:14px;flex-shrink:0}
-.cta{background:#83ecd2;color:#0b3540;border-radius:8px;padding:12px 18px;font-weight:700;text-decoration:none;font-size:15px}
-.cta:hover{background:#adf6e5}
 .note{color:var(--muted);font-size:13px;margin:14px 0 26px}
 @media(max-width:1020px){
 #picker{grid-template-columns:repeat(3,1fr)}
@@ -139,14 +137,9 @@ dl{margin-top:10px}dl div{min-height:32px;padding:4px 8px}
 #picker{grid-template-columns:repeat(2,1fr);gap:8px}#picker button{padding:10px}#picker button small{margin:0 0 6px}
 .badge{font-size:11px;padding:3px 6px}
 .checker{padding:14px}.map-grid{grid-template-columns:1fr 1fr}.checker-actions button{width:100%}
-footer{padding:20px}.actions{flex-wrap:wrap;gap:12px;flex-shrink:1;width:100%}.cta{width:100%;text-align:center}
+footer{padding:20px}.actions{flex-wrap:wrap;gap:12px;flex-shrink:1;width:100%}
 .brand{font-size:15px;gap:7px}.missing{padding:15px 8px}
 }
-.pilot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 16px;padding:12px 16px;margin:0 0 20px;background:#e6f7f3;border:1px solid #b6e4da;border-radius:10px;color:#14483f;font-size:14px;font-weight:600;line-height:1.5}
-.pilot a{color:#075d52;text-underline-offset:3px;overflow-wrap:anywhere}
-.pilot a:hover{color:#102e43}
-footer .terms{margin-top:9px;font-weight:650}
-footer .scope{font-size:14px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -159,9 +152,8 @@ footer .scope{font-size:14px;margin-top:6px}
 </nav></header>
 <main>
 <div class="intro"><div><h1>PDF Catalog Validator</h1>
-<p>The browser demo compares two CSV exports. The USD 200 pilot covers supplier price lists in PDF or Excel.</p></div>
+<p>Compare order and catalog CSV exports by SKU, product, size, pack quantity and unit price.</p></div>
 <div class="stats"><div><b>6</b>PDF lines</div><div><b>1</b>Match</div><div><b>5</b>Exceptions</div></div></div>
-<div class="pilot"><span>Fixed-scope pilot: USD 200 · 2–3 business days · Static Excel report only · Async written delivery</span><a href="mailto:fishvl858@gmail.com?subject=Catalog%20pilot">fishvl858@gmail.com</a></div>
 <div class="section"><h2>Choose a line to inspect</h2><span>02.pdf &nbsp; / &nbsp; Synthetic order &nbsp; / &nbsp; USD per pack</span></div>
 <div id="picker" role="group" aria-label="PDF lines"></div>
 <div id="detail" aria-live="polite" aria-atomic="true"></div>
@@ -198,10 +190,7 @@ footer .scope{font-size:14px;margin-top:6px}
 </div>
 </section>
 
-<footer><div><h2>Check your own supplier format</h2><p>Start with anonymized column headers or one synthetic PDF and sample catalog.</p>
-<p class="terms">USD 200 fixed (standard rate USD 40/hr; 1 correction round included)</p>
-<p class="scope">The deliverable is a static Excel report only, and the Subcontractor's pre-existing scripts, templates and tools are not part of it and are not transferred.</p></div>
-<div class="actions"><a class="cta" href="mailto:fishvl858@gmail.com?subject=Catalog%20pilot">Request a sample check</a></div></footer>
+<footer><div><h2>How to read the comparison</h2><p>Choose a line to compare the order with the catalog. Check the number of pieces per pack before comparing prices.</p></div></footer>
 <p class="note">The six-line preview was computed offline from <a href="samples/02.pdf" download>02.pdf</a> and <a href="samples/catalog.csv" download>catalog.csv</a>. Your CSV data is processed locally in your browser without file uploads. Hosted on GitHub Pages.</p>
 </main>
 <script>

@@ -183,6 +183,7 @@ footer{padding:20px}.actions{flex-wrap:wrap;gap:12px;flex-shrink:1;width:100%}
 </div>
 <div class="checker-actions">
 <button type="button" id="cRunBtn" class="btn-primary">Run Local Check</button>
+<button type="button" id="cLoadBtn" class="btn-secondary">Load Sample CSVs</button>
 <button type="button" id="cDlBtn" class="btn-secondary">Download 2 Sample CSVs</button>
 <button type="button" id="cResetBtn" class="btn-secondary">Reset</button>
 <button type="button" id="cExpBtn" class="btn-secondary" disabled>Export Exceptions CSV</button>
@@ -276,6 +277,10 @@ const C_FIELDS = [
   { key: 'size', label: 'Size (opt.)', req: false }
 ];
 let pOrd = null, pCat = null, customResults = [];
+let ordLoadPromise = Promise.resolve(), catLoadPromise = Promise.resolve();
+let ordLoadGen = 0, catLoadGen = 0, sampleLoadGen = 0;
+const SAMPLE_CAT_CSV = 'sku,product,size,pack,usd\r\nFX-101,Hex bolt,M6x20,50,8.40\r\nFX-102,Hex bolt,M6x25,50,9.10\r\nFX-106,Lock nut,M10,20,7.50\r\n';
+const SAMPLE_ORD_CSV = 'item_code,item_name,spec,pack_size,unit_price\r\nFX-106,Lock nut,M10,10,7.50\r\nFX-102,Hex bolt,M6x25,50,9.11\r\nFX-101,Hex bolt,M6x20,50,8.40\r\nFX-199,Hex nut,M6,100,4.20\r\n';
 
 function setCMsg(kind, text) {
   const b = $('cMsg');
@@ -398,23 +403,51 @@ async function readLocalCsv(input, label) {
   try { return parseCsvLocal(new TextDecoder('utf-8', { fatal: true }).decode(buf), label); }
   catch (e) { throw e instanceof TypeError ? new Error(label + ': file is not valid UTF-8.') : e; }
 }
-$('ordFile').onchange = async () => {
+$('ordFile').onchange = () => {
+  const gen = ++ordLoadGen;
+  pOrd = null;
+  $('ordMap').classList.add('hidden');
   const f = $('ordFile').files && $('ordFile').files[0];
   $('ordFileName').textContent = f ? f.name : 'No file selected';
-  try {
-    pOrd = await readLocalCsv($('ordFile'), 'Order CSV');
-    if (pOrd) { drawMap('ordMap', pOrd.headers, mapAuto(pOrd.headers)); setCMsg('', ''); }
-    else $('ordMap').classList.add('hidden');
-  } catch (e) { pOrd = null; $('ordMap').classList.add('hidden'); setCMsg('err', e.message); }
+  if (!f) {
+    ordLoadPromise = Promise.resolve();
+    return ordLoadPromise;
+  }
+  ordLoadPromise = (async () => {
+    try {
+      const parsed = await readLocalCsv($('ordFile'), 'Order CSV');
+      if (gen !== ordLoadGen) return;
+      pOrd = parsed;
+      if (pOrd) { drawMap('ordMap', pOrd.headers, mapAuto(pOrd.headers)); setCMsg('', ''); }
+    } catch (e) {
+      if (gen !== ordLoadGen) return;
+      pOrd = null; $('ordMap').classList.add('hidden'); setCMsg('err', e.message);
+    }
+  })();
+  return ordLoadPromise;
 };
-$('catFile').onchange = async () => {
+$('catFile').onchange = () => {
+  const gen = ++catLoadGen;
+  pCat = null;
+  $('catMap').classList.add('hidden');
   const f = $('catFile').files && $('catFile').files[0];
   $('catFileName').textContent = f ? f.name : 'No file selected';
-  try {
-    pCat = await readLocalCsv($('catFile'), 'Catalog CSV');
-    if (pCat) { drawMap('catMap', pCat.headers, mapAuto(pCat.headers)); setCMsg('', ''); }
-    else $('catMap').classList.add('hidden');
-  } catch (e) { pCat = null; $('catMap').classList.add('hidden'); setCMsg('err', e.message); }
+  if (!f) {
+    catLoadPromise = Promise.resolve();
+    return catLoadPromise;
+  }
+  catLoadPromise = (async () => {
+    try {
+      const parsed = await readLocalCsv($('catFile'), 'Catalog CSV');
+      if (gen !== catLoadGen) return;
+      pCat = parsed;
+      if (pCat) { drawMap('catMap', pCat.headers, mapAuto(pCat.headers)); setCMsg('', ''); }
+    } catch (e) {
+      if (gen !== catLoadGen) return;
+      pCat = null; $('catMap').classList.add('hidden'); setCMsg('err', e.message);
+    }
+  })();
+  return catLoadPromise;
 };
 $('cRunBtn').onclick = () => {
   try {
@@ -506,13 +539,49 @@ $('cExpBtn').onclick = () => {
   }
   dlCsv('catalog_check_exceptions.csv', lines.join('\r\n') + '\r\n');
 };
+function loadSampleInto(inputId, name, text) {
+  const dt = new DataTransfer();
+  dt.items.add(new File([text], name, { type: 'text/csv;charset=utf-8' }));
+  const el = $(inputId);
+  el.files = dt.files;
+  el.dispatchEvent(new Event('change', { bubbles: true }));
+}
+$('cLoadBtn').onclick = async () => {
+  const mySampleGen = ++sampleLoadGen;
+  let myOrdGen = ordLoadGen, myCatGen = catLoadGen;
+  const stale = () => mySampleGen !== sampleLoadGen || myOrdGen !== ordLoadGen || myCatGen !== catLoadGen;
+  try {
+    if (typeof DataTransfer === 'undefined' || typeof File === 'undefined') {
+      throw new Error('Browser cannot preload files automatically. Use "Download 2 Sample CSVs" instead.');
+    }
+    customResults = [];
+    $('cBody').replaceChildren();
+    $('cWrap').classList.remove('show');
+    $('cExpBtn').disabled = true;
+    loadSampleInto('ordFile', 'sample_order.csv', SAMPLE_ORD_CSV);
+    myOrdGen = ordLoadGen;
+    loadSampleInto('catFile', 'sample_catalog.csv', SAMPLE_CAT_CSV);
+    myCatGen = catLoadGen;
+    await Promise.all([ordLoadPromise, catLoadPromise]);
+    if (stale()) return;
+    if (pOrd && pCat) {
+      $('cMode').textContent = 'Samples loaded';
+      $('cMode').className = 'mode-pill';
+      setCMsg('ok', 'Loaded sample_order.csv and sample_catalog.csv locally. Click "Run Local Check" to inspect results.');
+    }
+  } catch (e) {
+    if (stale()) return;
+    setCMsg('err', e.message || 'Could not load sample CSVs.');
+  }
+};
 $('cDlBtn').onclick = () => {
-  const catCsv = 'sku,product,size,pack,usd\r\nFX-101,Hex bolt,M6x20,50,8.40\r\nFX-102,Hex bolt,M6x25,50,9.10\r\nFX-106,Lock nut,M10,20,7.50\r\n';
-  const ordCsv = 'item_code,item_name,spec,pack_size,unit_price\r\nFX-106,Lock nut,M10,10,7.50\r\nFX-102,Hex bolt,M6x25,50,9.11\r\nFX-101,Hex bolt,M6x20,50,8.40\r\nFX-199,Hex nut,M6,100,4.20\r\n';
-  dlCsv('sample_order.csv', ordCsv);
-  setTimeout(() => dlCsv('sample_catalog.csv', catCsv), 200);
+  dlCsv('sample_order.csv', SAMPLE_ORD_CSV);
+  setTimeout(() => dlCsv('sample_catalog.csv', SAMPLE_CAT_CSV), 200);
 };
 $('cResetBtn').onclick = () => {
+  ++ordLoadGen; ++catLoadGen; ++sampleLoadGen;
+  ordLoadPromise = Promise.resolve();
+  catLoadPromise = Promise.resolve();
   $('ordFile').value = ''; $('catFile').value = '';
   $('ordFileName').textContent = 'No file selected'; $('catFileName').textContent = 'No file selected';
   $('ordMap').classList.add('hidden'); $('catMap').classList.add('hidden');
